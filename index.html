@@ -163,6 +163,9 @@ async function check(address){
     return '<tr><td>' + short(i.mint) + '</td><td>' + i.tokenAmount.uiAmountString + '</td><td>' + flags.join(' ') + '</td></tr>';
   }).join('');
 
+  // Shareable report link: the page address now points at this wallet's report.
+  try { history.replaceState(null, '', '#' + address); } catch(e) {}
+
   $('out').innerHTML =
     '<div class="card">' +
       '<div class="row" style="justify-content:space-between;align-items:center">' +
@@ -170,11 +173,20 @@ async function check(address){
         '<span class="badge ' + cls + '">' + band + '</span>' +
       '</div>' +
       '<div class="muted small" style="margin-top:6px">Risk score: ' + score + ' / 100 (higher = more flags). A score is a guide, not a guarantee — always verify before you trust.</div>' +
+      '<div class="row" style="margin-top:10px"><button id="copylink" class="ghost">Copy report link</button></div>' +
+      '<div class="muted small">This link opens the same report for this wallet — share it with anyone who needs to see it.</div>' +
     '</div>' +
     '<div class="card"><h3 style="margin-top:0">What we found</h3>' +
       findings.map(f => '<div class="finding ' + f.sev + '"><h4>' + f.title + '</h4><p>' + f.body + '</p></div>').join('') +
     '</div>' +
     (tokenRows ? '<div class="card"><h3 style="margin-top:0">Tokens in this wallet</h3><table><tr><th>Token (mint)</th><th>Amount</th><th>Flags</th></tr>' + tokenRows + '</table></div>' : '');
+
+  const cl = document.getElementById('copylink');
+  if(cl) cl.addEventListener('click', async () => {
+    const url = location.href;
+    try { await navigator.clipboard.writeText(url); cl.textContent = 'Link copied ✓'; }
+    catch(e) { window.prompt('Copy this report link:', url); }
+  });
 
   $('status').textContent = 'Done. Report generated from live Solana mainnet data.';
 }
@@ -188,6 +200,12 @@ $('go').addEventListener('click', async () => {
   $('go').disabled = false;
 });
 $('sample').addEventListener('click', () => { $('addr').value = DEMO; $('go').click(); });
+
+// Open a shared report link: an address in the page address runs its check on load.
+(function(){
+  const h = (location.hash || '').slice(1);
+  if(h && validAddress(h)){ $('addr').value = h; $('go').click(); }
+})();
 </script>
 </body>
 </html>
