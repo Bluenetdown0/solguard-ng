@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eggs Permission Sign Page</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; background:#0b0f14; color:#e8f0f2; margin:0; padding:16px; line-height:1.5; }
+  h1 { font-size:24px; margin:8px 0; }
+  h2 { font-size:20px; margin:4px 0 8px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:16px; padding:16px; margin:14px 0; }
+  .test { border-color:#166534; }
+  .real { border-color:#b45309; }
+  button { width:100%; padding:18px; font-size:18px; font-weight:700; border:0; border-radius:14px; background:#f97316; color:#fff; margin:10px 0; cursor:pointer; }
+  button.sign { background:#22c55e; color:#04120a; }
+  button.copy { background:#334155; color:#e8f0f2; font-size:16px; padding:14px; }
+  button:disabled { background:#334155; color:#94a3b8; cursor:not-allowed; }
+  textarea { width:100%; height:140px; background:#0b0f14; color:#a7f3d0; border:1px solid #334155; border-radius:10px; padding:10px; font-size:12px; word-break:break-all; }
+  .status { padding:12px; border-radius:10px; background:#1f2937; margin:10px 0; word-break:break-all; }
+  .ok { background:#052e16; color:#4ade80; }
+  .bad { background:#450a0a; color:#fca5a5; border:1px solid #dc2626; }
+  .debug { font-family:ui-monospace, monospace; font-size:12px; color:#94a3b8; background:#0b0f14; border:1px solid #1f2937; border-radius:10px; padding:10px; word-break:break-all; }
+  ul { padding-left:20px; margin:8px 0; }
+  li { margin:6px 0; }
+  .warn { color:#fbbf24; font-weight:700; }
+  small { color:#94a3b8; word-break:break-all; }
+</style>
+</head>
+<body>
+<h1>Eggs mint permission</h1>
+<div class="card">
+  <p>Signing is free. No gas, no transaction is sent by signing.</p>
+  <p>This page will <strong>never</strong> ask for your seed phrase or private key. If anything asks for those, stop.</p>
+  <p>Your wallet must be:<br><small>0x3ad06f09fe72d26dc8511d3162ca6a6ec123b754</small><br>on Ethereum mainnet.</p>
+  <p>Order: sign the TEST permission first. Sign the REAL mint permission only after Muse confirms the test passed.</p>
+</div>
+
+<div class="card">
+  <h2>Step 1 - Connect</h2>
+  <button id="connect">Connect MetaMask</button>
+  <div id="status" class="status">Open this page inside the MetaMask browser, then tap Connect MetaMask.</div>
+  <div id="debug" class="debug">Debug: not checked yet</div>
+</div>
+
+<div class="card test">
+  <h2>Step 2 - TEST permission (sign this first)</h2>
+  <p>Expires 25 Dec 2026 18:36 WAT.</p>
+  <ul>
+        <li>TEST permission only. This does not mint anything.</li>
+        <li>It lets the bot make one read-only check call, getPublicDrop, on the SeaDrop contract for the Eggs collection.</li>
+        <li>It cannot mint, transfer, approve, or spend any ETH or tokens. Value is pinned to zero.</li>
+        <li>Only the bot delegate address can use it, exactly once.</li>
+        <li>It expires at 2026-12-25T17:36:27.000Z and is dead after one use.</li>
+        <li>The bot pays the small gas fee for the test call. Your wallet pays nothing for this step.</li>
+  </ul>
+  <button id="signTest" class="sign" disabled>Sign TEST permission</button>
+  <p><small>Signed TEST output. Copy it and paste it to Muse.</small></p>
+  <textarea id="outTest" readonly placeholder="Signed TEST permission appears here"></textarea>
+  <button id="copyTest" class="copy">Copy signed TEST permission</button>
+</div>
+
+<div class="card real">
+  <h2>Step 3 - REAL mint permission</h2>
+  <p class="warn">Sign this only after Muse confirms the test passed.</p>
+  <p>Expires 27 Dec 2026 19:00 WAT. Public stage opens 26 Dec 2026 19:00:54 WAT.</p>
+  <ul>
+        <li>REAL mint permission for Eggs by Slava Rybin on Ethereum.</li>
+        <li>It lets the bot call mintPublic on the SeaDrop contract exactly once, quantity 1, with your wallet as the minter. The NFT lands in your wallet.</li>
+        <li>The mint is free and the value is pinned to zero. It cannot transfer, approve, or spend your ETH, tokens or NFTs.</li>
+        <li>Only the bot delegate address can use it, exactly once. The bot pays the gas.</li>
+        <li>It expires at 2026-12-27T18:00:54Z. After one use, or after expiry, it is dead.</li>
+        <li>Public stage opens 2026-12-26T18:00:54Z (19:00:54 WAT). Sign this only after the test permission has passed.</li>
+  </ul>
+  <button id="signReal" class="sign" disabled>Sign REAL mint permission</button>
+  <p><small>Signed REAL output. Copy it and paste it to Muse.</small></p>
+  <textarea id="outReal" readonly placeholder="Signed REAL permission appears here"></textarea>
+  <button id="copyReal" class="copy">Copy signed REAL permission</button>
+</div>
+
+<script>
+const TEST_DELEGATION = {"delegate": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F", "delegator": "0x3ad06f09fe72d26dc8511d3162ca6a6ec123b754", "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "caveats": [{"enforcer": "0x7F20f61b1f09b08D970938F6fa563634d65c4EeB", "terms": "0x00005EA00Ac477B1030CE78506496e8C2dE24bf5", "args": "0x00"}, {"enforcer": "0x2c21fD0Cb9DC8445CB3fb0DC5E7Bb0Aca01842B5", "terms": "0xbc6a629c", "args": "0x00"}, {"enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F", "terms": "0x0000000000000000000000000000000000000000000000000000000000000000", "args": "0x00"}, {"enforcer": "0x04658B29F6b82ed55274221a06Fc97D318E25416", "terms": "0x0000000000000000000000000000000000000000000000000000000000000001", "args": "0x00"}, {"enforcer": "0x1046bb45C8d673d4ea75321280DB34899413c069", "terms": "0x000000000000000000000000000000000000000000000000000000006b2ea99b", "args": "0x00"}, {"enforcer": "0xE144b0b2618071B4E56f746313528a669c7E65c5", "terms": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F", "args": "0x00"}, {"enforcer": "0x99F2e9bF15ce5eC84685604836F71aB835DBBdED", "terms": "0xbc6a629c0000000000000000000000000c56fab17e3238ae9c54ffda41f3d48c1c287b7c", "args": "0x00"}], "salt": "0x02", "signature": "0x"};
+const TEST_TYPED_DATA = {"domain": {"name": "DelegationManager", "version": "1", "chainId": 1, "verifyingContract": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3"}, "types": {"Caveat": [{"name": "enforcer", "type": "address"}, {"name": "terms", "type": "bytes"}], "Delegation": [{"name": "delegate", "type": "address"}, {"name": "delegator", "type": "address"}, {"name": "authority", "type": "bytes32"}, {"name": "caveats", "type": "Caveat[]"}, {"name": "salt", "type": "uint256"}]}, "primaryType": "Delegation", "message": {"delegate": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F", "delegator": "0x3ad06f09fe72d26dc8511d3162ca6a6ec123b754", "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "caveats": [{"enforcer": "0x7F20f61b1f09b08D970938F6fa563634d65c4EeB", "terms": "0x00005EA00Ac477B1030CE78506496e8C2dE24bf5"}, {"enforcer": "0x2c21fD0Cb9DC8445CB3fb0DC5E7Bb0Aca01842B5", "terms": "0xbc6a629c"}, {"enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F", "terms": "0x0000000000000000000000000000000000000000000000000000000000000000"}, {"enforcer": "0x04658B29F6b82ed55274221a06Fc97D318E25416", "terms": "0x0000000000000000000000000000000000000000000000000000000000000001"}, {"enforcer": "0x1046bb45C8d673d4ea75321280DB34899413c069", "terms": "0x000000000000000000000000000000000000000000000000000000006b2ea99b"}, {"enforcer": "0xE144b0b2618071B4E56f746313528a669c7E65c5", "terms": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F"}, {"enforcer": "0x99F2e9bF15ce5eC84685604836F71aB835DBBdED", "terms": "0xbc6a629c0000000000000000000000000c56fab17e3238ae9c54ffda41f3d48c1c287b7c"}], "salt": "2"}};
+const REAL_DELEGATION = {"delegate": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F", "delegator": "0x3ad06f09fe72d26dc8511d3162ca6a6ec123b754", "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "caveats": [{"enforcer": "0x7F20f61b1f09b08D970938F6fa563634d65c4EeB", "terms": "0x00005EA00Ac477B1030CE78506496e8C2dE24bf5", "args": "0x00"}, {"enforcer": "0x2c21fD0Cb9DC8445CB3fb0DC5E7Bb0Aca01842B5", "terms": "0x161ac21f", "args": "0x00"}, {"enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F", "terms": "0x0000000000000000000000000000000000000000000000000000000000000000", "args": "0x00"}, {"enforcer": "0x04658B29F6b82ed55274221a06Fc97D318E25416", "terms": "0x0000000000000000000000000000000000000000000000000000000000000001", "args": "0x00"}, {"enforcer": "0x1046bb45C8d673d4ea75321280DB34899413c069", "terms": "0x000000000000000000000000000000000000000000000000000000006b315256", "args": "0x00"}, {"enforcer": "0xE144b0b2618071B4E56f746313528a669c7E65c5", "terms": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F", "args": "0x00"}, {"enforcer": "0x99F2e9bF15ce5eC84685604836F71aB835DBBdED", "terms": "0x161ac21f0000000000000000000000000c56fab17e3238ae9c54ffda41f3d48c1c287b7c0000000000000000000000000000a26b00c1f0df003000390027140000faa7190000000000000000000000003ad06f09fe72d26dc8511d3162ca6a6ec123b7540000000000000000000000000000000000000000000000000000000000000001", "args": "0x00"}], "salt": "0x01", "signature": "0x"};
+const REAL_TYPED_DATA = {"domain": {"name": "DelegationManager", "version": "1", "chainId": 1, "verifyingContract": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3"}, "types": {"Caveat": [{"name": "enforcer", "type": "address"}, {"name": "terms", "type": "bytes"}], "Delegation": [{"name": "delegate", "type": "address"}, {"name": "delegator", "type": "address"}, {"name": "authority", "type": "bytes32"}, {"name": "caveats", "type": "Caveat[]"}, {"name": "salt", "type": "uint256"}]}, "primaryType": "Delegation", "message": {"delegate": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F", "delegator": "0x3ad06f09fe72d26dc8511d3162ca6a6ec123b754", "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", "caveats": [{"enforcer": "0x7F20f61b1f09b08D970938F6fa563634d65c4EeB", "terms": "0x00005EA00Ac477B1030CE78506496e8C2dE24bf5"}, {"enforcer": "0x2c21fD0Cb9DC8445CB3fb0DC5E7Bb0Aca01842B5", "terms": "0x161ac21f"}, {"enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F", "terms": "0x0000000000000000000000000000000000000000000000000000000000000000"}, {"enforcer": "0x04658B29F6b82ed55274221a06Fc97D318E25416", "terms": "0x0000000000000000000000000000000000000000000000000000000000000001"}, {"enforcer": "0x1046bb45C8d673d4ea75321280DB34899413c069", "terms": "0x000000000000000000000000000000000000000000000000000000006b315256"}, {"enforcer": "0xE144b0b2618071B4E56f746313528a669c7E65c5", "terms": "0x6E6B809F730d8Abd9A6D4A02AF57f2DF989B696F"}, {"enforcer": "0x99F2e9bF15ce5eC84685604836F71aB835DBBdED", "terms": "0x161ac21f0000000000000000000000000c56fab17e3238ae9c54ffda41f3d48c1c287b7c0000000000000000000000000000a26b00c1f0df003000390027140000faa7190000000000000000000000003ad06f09fe72d26dc8511d3162ca6a6ec123b7540000000000000000000000000000000000000000000000000000000000000001"}], "salt": "1"}};
+const REQUIRED = "0x3ad06f09fe72d26dc8511d3162ca6a6ec123b754";
+let provider = null;
+let account = null;
+const eip6963 = [];
+window.addEventListener("eip6963:announceProvider", (e) => {
+  if (e.detail && e.detail.provider && !eip6963.includes(e.detail.provider)) eip6963.push(e.detail.provider);
+  updateDebug();
+});
+function request6963() { try { window.dispatchEvent(new Event("eip6963:requestProvider")); } catch (e) {} }
+request6963();
+window.addEventListener("ethereum#initialized", () => updateDebug(), { once: false });
+
+function pickProvider() {
+  const mm6963 = eip6963.find(p => p && p.isMetaMask) || eip6963[0];
+  if (mm6963) return mm6963;
+  const eth = window.ethereum;
+  if (!eth) return null;
+  if (Array.isArray(eth.providers) && eth.providers.length) {
+    return eth.providers.find(p => p && p.isMetaMask) || eth.providers[0];
+  }
+  return eth;
+}
+function updateDebug() {
+  const eth = window.ethereum;
+  const arr = eth && Array.isArray(eth.providers) ? eth.providers.length : 0;
+  const sel = pickProvider();
+  document.getElementById("debug").textContent =
+    "Debug: window.ethereum present: " + (eth ? "yes" : "no") +
+    " | isMetaMask: " + (eth && eth.isMetaMask ? "yes" : "no") +
+    " | EIP-6963 providers: " + eip6963.length +
+    " | providers array: " + arr +
+    " | provider selected: " + (sel ? "yes" : "no") +
+    " | top-level page: " + (window.top === window.self ? "yes" : "no");
+}
+updateDebug();
+setInterval(updateDebug, 2000);
+
+function waitForProvider(ms) {
+  return new Promise((resolve) => {
+    request6963();
+    let p = pickProvider();
+    if (p) return resolve(p);
+    const start = Date.now();
+    const iv = setInterval(() => {
+      request6963();
+      p = pickProvider();
+      updateDebug();
+      if (p || Date.now() - start >= ms) { clearInterval(iv); resolve(p || null); }
+    }, 250);
+    window.addEventListener("ethereum#initialized", () => {
+      const q = pickProvider();
+      if (q) { clearInterval(iv); resolve(q); }
+    }, { once: true });
+  });
+}
+function setStatus(text, cls) {
+  const el = document.getElementById("status");
+  el.textContent = text;
+  el.className = "status" + (cls ? " " + cls : "");
+}
+function setSigningEnabled(on) {
+  document.getElementById("signTest").disabled = !on;
+  document.getElementById("signReal").disabled = !on;
+}
+
+document.getElementById("connect").onclick = async () => {
+  setSigningEnabled(false);
+  setStatus("Looking for MetaMask provider...");
+  provider = await waitForProvider(10000);
+  updateDebug();
+  if (!provider) {
+    setStatus("No MetaMask provider found after checking for 10 seconds. Make sure this page is open inside the MetaMask browser (not Chrome, not Muse), then tap Connect MetaMask again. If it still fails, screenshot the debug line below and send it to Muse.", "bad");
+    return;
+  }
+  try {
+    const accounts = await provider.request({ method: "eth_requestAccounts" });
+    account = accounts && accounts[0];
+    if (!account) { setStatus("MetaMask returned no account. Unlock MetaMask and try again.", "bad"); return; }
+    try {
+      await provider.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x1" }] });
+    } catch (e) {
+      setStatus("Could not switch to Ethereum mainnet: " + (e.message || e) + ". Switch network to Ethereum in MetaMask, then tap Connect again.", "bad");
+      return;
+    }
+    const chainId = await provider.request({ method: "eth_chainId" });
+    if (chainId !== "0x1") {
+      setStatus("Wrong network. Current chainId " + chainId + ". Switch to Ethereum mainnet in MetaMask, then tap Connect again.", "bad");
+      return;
+    }
+    if (account.toLowerCase() !== REQUIRED.toLowerCase()) {
+      setStatus("Wrong wallet connected: " + account + ". Required wallet is " + REQUIRED + ". Switch account in MetaMask, then tap Connect again. Signing stays disabled.", "bad");
+      return;
+    }
+    setStatus("Connected: " + account + " on Ethereum mainnet. Now sign the TEST permission below.", "ok");
+    setSigningEnabled(true);
+  } catch (e) {
+    setStatus("Connect failed: " + (e.message || e), "bad");
+  }
+};
+
+async function sign(delegation, typedData, outId, label) {
+  if (!provider || !account) { setStatus("Connect MetaMask first.", "bad"); return; }
+  try {
+    const typed = JSON.parse(JSON.stringify(typedData));
+    typed.types.EIP712Domain = [
+      { name: "name", type: "string" },
+      { name: "version", type: "string" },
+      { name: "chainId", type: "uint256" },
+      { name: "verifyingContract", type: "address" }
+    ];
+    const signature = await provider.request({
+      method: "eth_signTypedData_v4",
+      params: [account, JSON.stringify(typed)]
+    });
+    const signed = { ...delegation, signature };
+    document.getElementById(outId).value = JSON.stringify(signed);
+    setStatus(label + " signed. Tap Copy below it and paste the text to Muse.", "ok");
+  } catch (e) {
+    setStatus(label + " signing failed or was rejected: " + (e.message || e), "bad");
+  }
+}
+document.getElementById("signTest").onclick = () => sign(TEST_DELEGATION, TEST_TYPED_DATA, "outTest", "TEST permission");
+document.getElementById("signReal").onclick = () => sign(REAL_DELEGATION, REAL_TYPED_DATA, "outReal", "REAL mint permission");
+
+async function copyOut(outId, label) {
+  const el = document.getElementById(outId);
+  if (!el.value) { setStatus("Nothing to copy yet. Sign the " + label + " first.", "bad"); return; }
+  try {
+    await navigator.clipboard.writeText(el.value);
+    setStatus(label + " copied. Paste it to Muse in chat.", "ok");
+  } catch (e) {
+    el.focus(); el.select(); el.setSelectionRange(0, el.value.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) {}
+    setStatus(ok ? label + " copied. Paste it to Muse in chat." : "Copy blocked. The text is selected: long-press it and tap Copy, then paste to Muse.", ok ? "ok" : "bad");
+  }
+}
+document.getElementById("copyTest").onclick = () => copyOut("outTest", "Signed TEST permission");
+document.getElementById("copyReal").onclick = () => copyOut("outReal", "Signed REAL permission");
+</script>
+</body>
+</html>
